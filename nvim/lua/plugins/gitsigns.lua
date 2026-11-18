@@ -10,6 +10,8 @@ require("gitsigns").setup({
 		topdelete = { text = "‾" },
 		changedelete = { text = "~" },
 	},
+	-- so `spc g s` works on new files too
+	attach_to_untracked = true,
 	on_attach = function(bufnr)
 		-- Don't enable gitsigns in markdown buffers.
 		if vim.bo[bufnr].filetype == "markdown" then

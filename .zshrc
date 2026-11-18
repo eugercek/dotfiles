@@ -197,3 +197,4 @@ source <(kubectl completion zsh)
 
 
 alias con=container
+export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
