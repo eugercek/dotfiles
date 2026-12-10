@@ -1,5 +1,5 @@
 vim.pack.add({
-	{ src = "https://github.com/echasnovski/mini-git" },
+	{ src = "https://github.com/nvim-mini/mini-git" },
 })
 
 -- Only used for committing: nvim can't be git's editor itself (no --remote-wait yet),
