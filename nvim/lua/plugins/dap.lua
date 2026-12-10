@@ -48,6 +48,24 @@ dap.configurations.c = {
 }
 dap.configurations.cpp = dap.configurations.c
 
+-- go: delve speaks DAP natively, no plugin needed
+dap.adapters.go = {
+	type = "server",
+	port = "${port}",
+	executable = { command = "dlv", args = { "dap", "-l", "127.0.0.1:${port}" } },
+}
+dap.configurations.go = {
+	{ name = "Debug file", type = "go", request = "launch", program = "${file}" },
+	{ name = "Debug package", type = "go", request = "launch", program = "${fileDirname}" },
+	{
+		name = "Attach to process",
+		type = "go",
+		request = "attach",
+		mode = "local",
+		processId = require("dap.utils").pick_process,
+	},
+}
+
 dapui.setup()
 
 -- Open/close the UI automatically with the debug session.
@@ -69,6 +87,43 @@ nmap("<leader>do", dap.step_over, { desc = "Step over" })
 nmap("<leader>di", dap.step_into, { desc = "Step into" })
 nmap("<leader>dO", dap.step_out, { desc = "Step out" })
 nmap("<leader>dl", dap.run_last, { desc = "Run last" })
+-- table case'ler `name: "..."` ile yazılmışsa onları da listeler
+nmap("<leader>dt", function()
+	local items = {}
+	-- testler genelde ayrı dosyada, o yüzden klasördeki tüm *_test.go'lara bak
+	for _, file in ipairs(vim.fn.glob(vim.fn.expand("%:p:h") .. "/*_test.go", false, true)) do
+		local test
+		for _, line in ipairs(vim.fn.readfile(file)) do
+			local fn, case = line:match("^func (Test[%w_]*)%("), line:match('name:%s*"(.-)"')
+			if fn then
+				test = fn
+				table.insert(items, fn)
+			elseif case and test then
+				table.insert(items, test .. "/" .. case)
+			end
+		end
+	end
+	if #items == 0 then
+		return vim.notify("No Go tests in this directory", vim.log.levels.WARN)
+	end
+	vim.ui.select(items, { prompt = "Debug test" }, function(choice)
+		if not choice then
+			return
+		end
+		-- go subtest isimlerinde boşluk _ olur
+		local pattern = choice:gsub(" ", "_"):gsub("[^/]+", function(s)
+			return "^" .. s:gsub("%p", "\\%0") .. "$"
+		end)
+		dap.run({
+			type = "go",
+			name = choice,
+			request = "launch",
+			mode = "test",
+			program = "${fileDirname}",
+			args = { "-test.run", pattern },
+		})
+	end)
+end, { desc = "Debug Go test" })
 -- REPL cheatsheet: plain input is evaluated as a C expression (`u.x`),
 -- lldb commands need a backtick prefix:
 --   `p/x u.x                    hex
