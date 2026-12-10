@@ -1,5 +1,3 @@
-# Learn Sep 25
-
 ## markdown
 
 - `]]` / `[[` jump between headings, `gO` opens the outline (builtin ftplugin)
@@ -53,3 +51,56 @@ A tab is a window layout, not a file. Diffview opens in its own tab (`q` closes 
 - `:tabnew` / `:tabnew file` open new tab
 - `<C-w>T` move current window to a new tab
 - `:tabclose` (`:tabc`) close current tab, `:tabonly` (`:tabo`) close all others
+
+## Insert Mode
+
+- `C-r 0` pastes from register
+
+## Nvim 0.13
+
+- Now undo also restores cursor position
+- Huge huge wrap conceal aware wrap
+- No read for autocmd for catching file changes, really good now
+- `q:`
+- `:log` command
+- `q:` and `q/` (also `q?`):
+    - Normal buffer select previous command or seraches
+    - `Enter` to run that
+    - Can use normal bindings to edit that, for example add a character then press enter
+
+
+### Multi Cursors
+
+Edit many places at once, what I'd use a macro for in the past.
+
+- `Q` put / remove a cursor where I am. `Q j Q j` = 3 cursors, the one I'm on counts
+- `Vjj` + `Q` cursor on every selected line
+- Mouse: `Control` and click to add cursor
+- `zq{motion}` place cursors based on a motion: `zq*` every match of the word under cursor, then `gvc` to change them all. Rename without `:s`
+- `vipzq*` same but only inside the selection, really useful to reduce blast radius :D
+- after `V` + `Q` motions (`w`, `e`, `f,`) move every cursor on its own line: `VjjQ` `w` `cw` changes the 2nd word of each line
+- after manual `Q` only my cursor moves, `q=` makes the others follow
+- `g<C-a>` writes 1, 2, 3 at the cursors (`5g<C-a>` starts at 5)
+- registers are per cursor: `yiw`, then `<C-r>0` in insert pastes each line's own word
+- `Control-l` to remove cursors, `gQ` brings them back, `]C` / `[C` jump between them
+- undo is intuitive, all multicusor action undo-ed at the same time.
+- `zq` doesn't take text objects (`zqiw` no)
+- `Q` used to replay the last macro, now it's `@q`
+
+### New text objects
+
+- `al`: all buffer
+- `il`: Line stripped prefix and postfix spaces
+
+### `vim.pack` commands
+
+- `:packupdate`: instead of `= vim.pack.update()`
+- `:packdell ++all`: remove ununsed plugin
+
+### netrw replacement
+
+`:e .` or any dir to open
+
+- `Enter`: open
+- `-` upper dir
+- `-R` refresh

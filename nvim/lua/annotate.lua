@@ -271,12 +271,12 @@ local function open_panel(src_buf, path, name, loc, block, auto_close)
 		end
 	end
 
-	vim.api.nvim_create_autocmd("BufWriteCmd", { buffer = buf, callback = persist })
+	vim.api.nvim_create_autocmd("BufWriteCmd", { buf = buf, callback = persist })
 	-- save on any way out: BufLeave (moved away), BufWinLeave (window closed),
 	-- QuitPre (`:q` — runs before Vim's "unsaved changes" guard, so an edited
 	-- panel closes cleanly instead of erroring with E37)
 	vim.api.nvim_create_autocmd({ "BufLeave", "BufWinLeave", "QuitPre" }, {
-		buffer = buf,
+		buf = buf,
 		callback = function()
 			if vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].modified then
 				persist()
@@ -288,7 +288,7 @@ local function open_panel(src_buf, path, name, loc, block, auto_close)
 	-- where tearing down windows is not allowed — defer to the main loop.
 	if auto_close then
 		vim.api.nvim_create_autocmd("BufLeave", {
-			buffer = buf,
+			buf = buf,
 			callback = function()
 				vim.schedule(function()
 					for _, w in ipairs(vim.fn.win_findbuf(buf)) do
@@ -303,7 +303,7 @@ local function open_panel(src_buf, path, name, loc, block, auto_close)
 	end
 
 	local win = vim.api.nvim_open_win(buf, true, { split = "right", win = 0 })
-	vim.api.nvim_win_set_width(win, 70)
+	vim.api.nvim_win_resize(win, 70, -1)
 	vim.wo[win].wrap = true -- notes are prose in a narrow split: always wrap
 	vim.wo[win].linebreak = true -- wrap at word boundaries, not mid-word
 	vim.api.nvim_win_set_cursor(win, { vim.api.nvim_buf_line_count(buf), 0 })

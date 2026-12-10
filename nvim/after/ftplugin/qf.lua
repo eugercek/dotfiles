@@ -10,13 +10,13 @@ end
 
 vim.keymap.set("n", "dd", function()
 	remove(vim.fn.line("."), vim.fn.line(".") + vim.v.count1 - 1)
-end, { buffer = true, desc = "Delete qf entry" })
+end, { buf = 0, desc = "Delete qf entry" })
 
 vim.keymap.set("x", "d", function()
 	local a, b = vim.fn.line("v"), vim.fn.line(".")
 	vim.api.nvim_feedkeys(vim.keycode("<Esc>"), "n", false)
 	remove(math.min(a, b), math.max(a, b))
-end, { buffer = true, desc = "Delete qf entries" })
+end, { buf = 0, desc = "Delete qf entries" })
 
 -- Sort by filename, then line number
 vim.api.nvim_buf_create_user_command(0, "Qsort", function()
@@ -30,4 +30,4 @@ vim.api.nvim_buf_create_user_command(0, "Qsort", function()
 	end)
 	vim.fn.setqflist({}, "r", { items = items })
 end, {})
-vim.keymap.set("n", "<localleader>s", "<cmd>Qsort<cr>", { buffer = true, desc = "Sort qf by file/line" })
+vim.keymap.set("n", "<localleader>s", "<cmd>Qsort<cr>", { buf = 0, desc = "Sort qf by file/line" })

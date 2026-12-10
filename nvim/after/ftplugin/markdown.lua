@@ -2,13 +2,13 @@
 local insert_heading = require("config.utils").insert_heading
 vim.keymap.set("n", "<localleader>=", function()
 	insert_heading(0)
-end, { buffer = true, desc = "Heading (same level)" })
+end, { buf = 0, desc = "Heading (same level)" })
 vim.keymap.set("n", "<localleader>>", function()
 	insert_heading(1)
-end, { buffer = true, desc = "Heading (one level deeper)" })
+end, { buf = 0, desc = "Heading (one level deeper)" })
 vim.keymap.set("n", "<localleader><", function()
 	insert_heading(-1)
-end, { buffer = true, desc = "Heading (one level up)" })
+end, { buf = 0, desc = "Heading (one level up)" })
 
 -- Preview in browser via pandoc; re-renders on save, refresh the tab to update
 local function render_preview()
@@ -39,8 +39,8 @@ repeat 100 times
 	delay 0.02
 end repeat]]):format(vim.fn.expand("%:t")) })
 	vim.api.nvim_create_autocmd("BufWritePost", {
-		buffer = 0,
+		buf = 0,
 		group = vim.api.nvim_create_augroup("md_preview_" .. vim.api.nvim_get_current_buf(), {}),
 		callback = render_preview,
 	})
-end, { buffer = true, desc = "Preview in browser" })
+end, { buf = 0, desc = "Preview in browser" })

@@ -31,34 +31,34 @@ require("gitsigns").setup({
 			return { first, last }
 		end
 
-		nmap("<leader>gb", gs.blame_line, { buffer = bufnr, desc = "Blame line" })
-		nmap("<leader>gh", gs.preview_hunk, { buffer = bufnr, desc = "Preview hunk" })
-		nmap("<leader>gH", gs.diffthis, { buffer = bufnr, desc = "Diff buffer" })
-		nmap("<leader>gl", gs.setloclist, { buffer = bufnr, desc = "Hunks to loclist" })
+		nmap("<leader>gb", gs.blame_line, { buf = bufnr, desc = "Blame line" })
+		nmap("<leader>gh", gs.preview_hunk, { buf = bufnr, desc = "Preview hunk" })
+		nmap("<leader>gH", gs.diffthis, { buf = bufnr, desc = "Diff buffer" })
+		nmap("<leader>gl", gs.setloclist, { buf = bufnr, desc = "Hunks to loclist" })
 		nmap("<leader>gn", function()
 			gs.nav_hunk("next")
-		end, { buffer = bufnr, desc = "Next hunk" })
+		end, { buf = bufnr, desc = "Next hunk" })
 		nmap("<leader>gp", function()
 			gs.nav_hunk("prev")
-		end, { buffer = bufnr, desc = "Previous hunk" })
-		nmap("<leader>gq", gs.setqflist, { buffer = bufnr, desc = "Hunks to qflist" })
-		nmap("<leader>gR", gs.reset_buffer, { buffer = bufnr, desc = "Reset buffer" })
-		nmap("<leader>gS", gs.stage_buffer, { buffer = bufnr, desc = "Stage buffer" })
-		nmap("<leader>gs", gs.stage_hunk, { buffer = bufnr, desc = "Stage hunk" })
-		nmap("<leader>gr", gs.reset_hunk, { buffer = bufnr, desc = "Reset hunk" })
-		nmap("<leader>gu", gs.undo_stage_hunk, { buffer = bufnr, desc = "Undo stage hunk" })
-		nmap("<leader>gw", gs.toggle_word_diff, { buffer = bufnr, desc = "Toggle word diff" })
+		end, { buf = bufnr, desc = "Previous hunk" })
+		nmap("<leader>gq", gs.setqflist, { buf = bufnr, desc = "Hunks to qflist" })
+		nmap("<leader>gR", gs.reset_buffer, { buf = bufnr, desc = "Reset buffer" })
+		nmap("<leader>gS", gs.stage_buffer, { buf = bufnr, desc = "Stage buffer" })
+		nmap("<leader>gs", gs.stage_hunk, { buf = bufnr, desc = "Stage hunk" })
+		nmap("<leader>gr", gs.reset_hunk, { buf = bufnr, desc = "Reset hunk" })
+		nmap("<leader>gu", gs.undo_stage_hunk, { buf = bufnr, desc = "Undo stage hunk" })
+		nmap("<leader>gw", gs.toggle_word_diff, { buf = bufnr, desc = "Toggle word diff" })
 
 		vim.keymap.set("v", "<leader>gs", function()
 			gs.stage_hunk(hunk_range())
-		end, { buffer = bufnr, desc = "Stage hunk" })
+		end, { buf = bufnr, desc = "Stage hunk" })
 
 		vim.keymap.set("v", "<leader>gr", function()
 			gs.reset_hunk(hunk_range())
-		end, { buffer = bufnr, desc = "Reset hunk" })
+		end, { buf = bufnr, desc = "Reset hunk" })
 
 		vim.keymap.set({ "o", "x" }, "ih", "<cmd>Gitsigns select_hunk<cr>", {
-			buffer = bufnr,
+			buf = bufnr,
 			desc = "Git hunk",
 		})
 	end,

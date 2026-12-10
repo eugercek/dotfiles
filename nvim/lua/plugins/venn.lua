@@ -12,7 +12,7 @@ function _G.Toggle_venn()
 	if venn_enabled == "nil" then
 		vim.b.venn_enabled = true
 		vim.cmd([[setlocal ve=all]]) -- virtualedit: move cursor anywhere
-		local opts = { noremap = true, buffer = 0 }
+		local opts = { noremap = true, buf = 0 }
 		vim.keymap.set("n", "H", "<C-v>h:VBox<CR>", opts)
 		vim.keymap.set("n", "J", "<C-v>j:VBox<CR>", opts)
 		vim.keymap.set("n", "K", "<C-v>k:VBox<CR>", opts)
