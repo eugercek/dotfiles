@@ -9,7 +9,7 @@ require("obsidian").setup({
 	},
 	-- render-markdown.nvim already draws everything, so let it, not obsidian.
 	ui = { enable = false },
-	picker = { name = "telescope.nvim" },
+	picker = { name = "fzf-lua" },
 	-- completion rides on the obsidian LSP; blink already has an lsp source
 	footer = { enabled = false },
 	-- don't use id/aliases/tags, so stop it stuffing frontmatter into every note
@@ -32,8 +32,7 @@ require("obsidian").setup({
 	end,
 })
 
--- obsidian-ls covers the vault, keep marksman out of it. With both answering,
--- telescope opens <leader>si twice and each picker feeds an "A" into the prompt
+-- obsidian-ls covers the vault, keep marksman out of it.
 vim.lsp.config("marksman", {
 	root_dir = function(buf, on_dir)
 		if not vim.fs.relpath(vim.fn.expand("~/Desktop/Obsidian Vault"), vim.api.nvim_buf_get_name(buf)) then
@@ -42,8 +41,7 @@ vim.lsp.config("marksman", {
 	end,
 })
 
--- Notes (<leader>n). nn was a hand-rolled telescope picker; quick_switch
--- already runs rg --files --sortr=modified, so it does the same job.
+-- Notes (<leader>n)
 nmap("<leader>nn", "<cmd>Obsidian quick_switch<cr>", { desc = "Find note" })
 nmap("<leader>nc", "<cmd>Obsidian new<cr>", { desc = "New note" })
 nmap("<leader>ns", "<cmd>Obsidian search<cr>", { desc = "Search vault" })

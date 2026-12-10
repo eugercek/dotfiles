@@ -53,15 +53,14 @@ function M.rename_file()
 	end)
 end
 
+-- neo-tree's `gp` (ripgrep a directory) goes through this helper
 function M.live_grep_directory(path)
 	local dir = vim.fs.normalize(path)
 	if vim.fn.isdirectory(dir) == 0 then
 		dir = vim.fs.dirname(dir)
 	end
 
-	require("telescope.builtin").live_grep({
-		search_dirs = { dir },
-	})
+	require("fzf-lua").live_grep({ cwd = dir })
 end
 
 -- box-drawing table (the kind AI spits out) -> markdown table, on the visual selection
