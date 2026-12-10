@@ -22,6 +22,8 @@ vim.lsp.config("gopls", {
 			codelenses = {
 				test = true,
 			},
+			-- make grx max wait 3s
+			env = { GOFLAGS = "-timeout=3s" },
 			gofumpt = false,
 			staticcheck = true,
 		},

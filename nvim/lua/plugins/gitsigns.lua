@@ -14,9 +14,10 @@ require("gitsigns").setup({
 	attach_to_untracked = true,
 	on_attach = function(bufnr)
 		-- Don't enable gitsigns in markdown buffers.
-		if vim.bo[bufnr].filetype == "markdown" then
+		if vim.bo[bufnr].filetype == "markdown" and not vim.b[bufnr].gitsigns_on then
 			return false
 		end
+		vim.b[bufnr].gitsigns_on = true
 
 		local gs = require("gitsigns")
 		local function hunk_range()
@@ -58,3 +59,9 @@ require("gitsigns").setup({
 		})
 	end,
 })
+
+-- per buffer, markdown starts off
+nmap("<leader>tg", function()
+	vim.b.gitsigns_on = not vim.b.gitsigns_on
+	require("gitsigns")[vim.b.gitsigns_on and "attach" or "detach"]()
+end, { desc = "Toggle gitsigns" })

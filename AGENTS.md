@@ -13,5 +13,5 @@
         - Every plugin should have different file
 - Never remove existing comments
 - I also use tmux + ghostty with custom bindings on Command key. Read ~/.tmux.conf for keybinding collisions
-- Never write too much lines of code for simple things. Always think what I can use from Neovim library. Never just shit 100s of liens for a simple things.,
+- Never write too much lines of code for simple things. Always think what I can use from Neovim library. Never just shit 100s of liens for a simple things.
 

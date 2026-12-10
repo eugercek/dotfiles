@@ -175,9 +175,15 @@ alias m='make'
 
 alias pass="LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 16; echo"
 
+alias ls="ls --color"
 alias l="ls"
 alias c="claude"
 alias cr="claude --resume"
+# anon claude: no history, memory read-only
+ccx() {
+  CLAUDE_CODE_SKIP_PROMPT_HISTORY=1 claude \
+    --settings '{"permissions":{"deny":["Edit(~/.claude/projects/*/memory/**)"]}}' "$@"
+}
 
 # Set terminal title so tmux/Ghostty show useful names instead of stale ones.
 autoload -Uz add-zsh-hook
@@ -198,3 +204,13 @@ source <(kubectl completion zsh)
 
 alias con=container
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
+export PATH="$(brew --prefix mysql-client)/bin:$PATH"
+
+alias w='~/Desktop/Obsidian\ Vault/English/w.py'
+
+notify() {
+  osascript -e "display notification \"${1:-Finished}\" with title \"Terminal\" sound name \"Glass\""
+}
+remind() {
+  (sleep "$1" && notify "${2:-Timeout}") &!
+}
